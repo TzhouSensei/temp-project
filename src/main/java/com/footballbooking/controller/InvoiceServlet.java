@@ -1,6 +1,7 @@
 package com.footballbooking.controller;
 
 import com.footballbooking.config.DBConnection;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 
@@ -10,7 +11,7 @@ import java.util.*;
 
 @WebServlet("/invoice")
 public class InvoiceServlet extends HttpServlet {
-    protected void doGet(HttpServletRequest q, HttpServletResponse p) throws Exception {
+    protected void doGet(HttpServletRequest q, HttpServletResponse p) throws ServletException, IOException {
         String id = q.getParameter("id");
         try (Connection c = DBConnection.getConnection();
              PreparedStatement ps = c.prepareStatement(

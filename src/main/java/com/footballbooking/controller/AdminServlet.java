@@ -16,7 +16,6 @@ public class AdminServlet extends HttpServlet {
         L.put("NhanVien", "Nhân Viên"); L.put("DichVu", "Dịch Vụ"); L.put("HoaDon", "Hóa Đơn");
     }
 
-    protected void doGet(HttpServletRequest q, HttpServletResponse p) throws Exception {
         q.setAttribute("L", L);
         try {
             Map<String, Object> s = new LinkedHashMap<>();

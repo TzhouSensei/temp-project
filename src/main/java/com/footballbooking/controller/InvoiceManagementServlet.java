@@ -44,7 +44,10 @@ public class InvoiceManagementServlet extends HttpServlet {
             String op = q.getParameter("op");
             String id = q.getParameter("id");
             if ("cancel".equals(op)) {
-                new PreparedStatement(c.prepareStatement("UPDATE HoaDon SET trang_thai=N'ĐÃ HỦY' WHERE ma_hd=?")).executeUpdate();
+                try (PreparedStatement ps = c.prepareStatement("UPDATE HoaDon SET trang_thai=N'ĐÃ HỦY' WHERE ma_hd=?")) {
+                    ps.setString(1, id);
+                    ps.executeUpdate();
+                }
             }
             p.sendRedirect(q.getContextPath() + "/admin/invoice-management");
         } catch (Exception e) { throw new ServletException(e); }

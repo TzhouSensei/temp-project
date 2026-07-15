@@ -38,26 +38,10 @@ public class BookingServlet extends HttpServlet {
             req.setAttribute("schedule", data.get("schedule"));
             req.setAttribute("headers", data.get("headers"));
         } catch (Exception e) {
-            req.setAttribute("error", "Lỗi database: " + e.getMessage() + " — Chạy database/football_booking.sql");
-            try {
-                Map<String, Object> data = service.emptySchedule(viewDate);
-                req.setAttribute("fields", data.get("fields"));
-                req.setAttribute("schedule", data.get("schedule"));
-                req.setAttribute("headers", data.get("headers"));
-            } catch (Exception ex) {
-                // Fallback: trả về danh sách rỗng
-                req.setAttribute("fields", new java.util.ArrayList<>());
-                java.util.Map<String, java.util.List> empty = new java.util.LinkedHashMap<>();
-                req.setAttribute("schedule", empty);
-                java.util.List<java.util.Map<String, String>> headers = new java.util.ArrayList<>();
-                for (String[] s : com.footballbooking.utils.Slots.DATA) {
-                    java.util.Map<String, String> h = new java.util.LinkedHashMap<>();
-                    h.put("so_ca", s[1]);
-                    h.put("label", s[4]);
-                    headers.add(h);
-                }
-                req.setAttribute("headers", headers);
-            }
+            req.setAttribute("error", "Lỗi database");
+            req.setAttribute("fields", service.fallbackFields());
+            req.setAttribute("schedule", new java.util.LinkedHashMap<>());
+            req.setAttribute("headers", service.makeHeaders());
         }
         req.getRequestDispatcher("/jsp/user/booking.jsp").forward(req, resp);
     }
