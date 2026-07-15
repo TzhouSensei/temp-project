@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Exec((Get-Content)",
+      "Exec(cd)",
+      "Exec(mvn clean)",
+      "Exec(.\\mvnw.cmd clean)"
+    ]
+  }
+}

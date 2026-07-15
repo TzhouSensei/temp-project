@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SqlDialectMappings">
+    <file url="file://$PROJECT_DIR$/database/football_booking.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/database/init_database.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/database/upgrade_booking_features.sql" dialect="TSQL" />
+  </component>
+</project>
